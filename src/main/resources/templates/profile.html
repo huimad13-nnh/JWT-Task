@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hồ sơ - JWT Task</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <span class="navbar-brand">JWT Task</span>
+        <div>
+            <button id="btnLogout" class="btn btn-outline-light btn-sm">Đăng xuất</button>
+            <button id="btnLogoutAll" class="btn btn-outline-warning btn-sm">Đăng xuất mọi thiết bị</button>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-4">
+    <div id="alert" class="alert d-none"></div>
+
+    <div class="card mb-4">
+        <div class="card-header">Thông tin tài khoản (<code>GET /users/me</code>)</div>
+        <div class="card-body">
+            <table class="table table-sm mb-0">
+                <tr><th style="width:150px">ID</th><td id="pId"></td></tr>
+                <tr><th>Họ tên</th><td id="pName"></td></tr>
+                <tr><th>Email</th><td id="pEmail"></td></tr>
+                <tr><th>Role</th><td id="pRole"></td></tr>
+                <tr><th>Ngày tạo</th><td id="pCreated"></td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">Access token (chỉ giữ trong bộ nhớ JS)</div>
+        <div class="card-body">
+            <p class="small text-muted mb-1">Hết hạn lúc: <span id="tokenExp"></span></p>
+            <textarea id="tokenBox" class="form-control font-monospace small" rows="3" readonly></textarea>
+            <button id="btnRefresh" class="btn btn-secondary btn-sm mt-2">Refresh token thủ công</button>
+        </div>
+    </div>
+
+    <div id="adminPanel" class="card d-none">
+        <div class="card-header">Quản trị (ROLE_ADMIN)</div>
+        <div class="card-body">
+            <table class="table table-sm align-middle">
+                <thead><tr><th>ID</th><th>Email</th><th>Role</th><th></th></tr></thead>
+                <tbody id="userRows"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/main.js}"></script>
+<script>Auth.initProfilePage();</script>
+</body>
+</html>
